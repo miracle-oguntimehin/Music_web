@@ -1,12 +1,13 @@
 import React, { useEffect, useState } from 'react';
 import { FaSpotify } from "react-icons/fa";
 import { Modal } from 'antd';
+import { SPOTIFY_REDIRECT_URI } from '../config';
 
 const Login: React.FC = () => {
   const [clientId, setClientId] = useState('')
   const [clientSecret, setClientSecret] = useState('')
   const [visible, setVisible] = useState(false);
-  const redirectUrl = 'http://localhost:3000/';
+  const redirectUrl = SPOTIFY_REDIRECT_URI;
 
   const handleLoginClick = () => {
     setVisible(true);

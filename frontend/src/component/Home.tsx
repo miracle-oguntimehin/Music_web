@@ -3,6 +3,7 @@ import axios from 'axios';
 import Login from './Login';
 import { Link } from 'react-router-dom';
 import Loader from './Loader';
+import { SPOTIFY_REDIRECT_URI } from '../config';
 
 interface CategoryItem {
   href: string;
@@ -19,7 +20,7 @@ interface CategoryItem {
 const Home: React.FC = () => {
   const [Data, setData] = useState<CategoryItem[]>([]);
   const clientId = localStorage.getItem('id');
-  const redirectUrl = 'http://localhost:3000/';
+  const redirectUrl = SPOTIFY_REDIRECT_URI;
   const clientSecret = localStorage.getItem('secret')
   const [loading, setLoading] = useState(false)
 
