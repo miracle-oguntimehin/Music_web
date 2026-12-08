@@ -1,4 +1,5 @@
 import React from 'react';
+import { playTrack } from '../playback';
 
 interface TrackData {
     album: {
@@ -33,11 +34,7 @@ interface TrackCardProps {
 }
 
 const TrackCard: React.FC<TrackCardProps> = ({ track }) => {
-    const handleTrackClick = async () => {
-        localStorage.setItem('id', track.id)
-        window.location.reload()
-
-    }
+    const handleTrackClick = () => playTrack(track.id)
     return (
         <div className="card mb-4">
             <div className="card-body">

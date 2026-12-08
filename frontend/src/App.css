@@ -686,3 +686,177 @@ body {
 .music-logo-img {
   width: 100%;
 }
+
+/* ---------- Demo mode (sample data) ---------- */
+
+.demo-badge {
+  margin-right: auto;
+  margin-left: 12px;
+  padding: 2px 10px;
+  border: 1px solid teal;
+  border-radius: 999px;
+  color: teal;
+  font-size: 10pt;
+  cursor: help;
+}
+
+.demo-player {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 14px;
+  border-radius: 12px 12px 0 0;
+  background-color: #0b2a2f;
+  color: #fff;
+  box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.2);
+  z-index: 10;
+}
+
+.demo-player-cover {
+  width: 52px;
+  height: 52px;
+  border-radius: 6px;
+}
+
+.demo-player-meta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 0 1 240px;
+}
+
+.demo-player-meta strong,
+.demo-player-meta span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.demo-player-meta span {
+  font-size: 10pt;
+  opacity: 0.75;
+}
+
+.demo-player-toggle {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 50%;
+  background-color: #00a97f;
+  color: #fff;
+}
+
+.demo-player-progress {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  font-size: 9pt;
+  opacity: 0.85;
+}
+
+.demo-player-bar {
+  flex: 1;
+  height: 4px;
+  border-radius: 2px;
+  background-color: rgba(255, 255, 255, 0.25);
+  overflow: hidden;
+}
+
+.demo-player-bar div {
+  height: 100%;
+  background-color: #00a97f;
+  transition: width 0.25s linear;
+}
+
+.demo-player .x {
+  color: #fff;
+}
+
+.demo-collection {
+  padding: 20px 0 140px;
+}
+
+.demo-collection-header {
+  display: flex;
+  align-items: flex-end;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+.demo-collection-header img {
+  width: 200px;
+  height: 200px;
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+.demo-collection-header h1 {
+  color: #0b2a2f;
+  font-weight: 700;
+}
+
+.demo-collection-kind {
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-size: 10pt;
+  color: teal;
+}
+
+.demo-tracklist {
+  list-style: none;
+  padding: 0;
+  max-width: 820px;
+}
+
+.demo-tracklist li {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.demo-tracklist li:hover,
+.demo-tracklist li.playing {
+  background-color: #009ba92a;
+}
+
+.demo-tracklist li.playing strong {
+  color: #00806a;
+}
+
+.demo-track-n {
+  width: 24px;
+  text-align: right;
+  opacity: 0.6;
+}
+
+.demo-track-title {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.demo-track-title small {
+  opacity: 0.7;
+}
+
+.demo-track-time {
+  opacity: 0.7;
+  font-variant-numeric: tabular-nums;
+}
+
+.demo-tracklist button {
+  border: none;
+  background: transparent;
+  font-size: 16pt;
+  color: #00a97f;
+}
+
+.container > h1 {
+  width: 100%;
+}

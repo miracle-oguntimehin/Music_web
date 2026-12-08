@@ -2,6 +2,10 @@ import React from 'react';
 import ReactDOM from 'react-dom/client';
 import App from './App';
 import reportWebVitals from './reportWebVitals';
+import { DEMO_MODE } from './config';
+import { installSampleSpotify } from './demo/mockSpotify';
+
+if (DEMO_MODE) installSampleSpotify();
 
 const root = ReactDOM.createRoot(
   document.getElementById('root') as HTMLElement

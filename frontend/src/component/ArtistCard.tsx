@@ -1,4 +1,5 @@
 import React from 'react';
+import { DEMO_MODE } from '../config';
 
 interface ArtistData {
     external_urls: {
@@ -30,7 +31,7 @@ const ArtistCard: React.FC<ArtistCardProps> = ({ artist }) => {
                     Genres: {artist.genres.join(', ')}<br />
                     Popularity: {artist.popularity}
                 </p>
-                <a href={artist.external_urls.spotify} target="_blank" rel="noopener noreferrer" className="btn btn-primary">View Profile</a>
+                {!DEMO_MODE && <a href={artist.external_urls.spotify} target="_blank" rel="noopener noreferrer" className="btn btn-primary">View Profile</a>}
             </div>
         </div>
     );

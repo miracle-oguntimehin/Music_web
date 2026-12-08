@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import Card from './Card';
 import Loader from './Loader';
+import { DEMO_MODE } from '../config';
 
 interface AlbumProps {
   id: number;
@@ -21,7 +22,7 @@ const Album = () => {
   useEffect(() => {
     const accessToken = localStorage.getItem('access_token');
     const fetchAlbums = async () => {
-      if (accessToken) {
+      if (accessToken || DEMO_MODE) {
         try {
           setLoading(true)
           const config = {

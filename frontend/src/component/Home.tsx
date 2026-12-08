@@ -3,7 +3,7 @@ import axios from 'axios';
 import Login from './Login';
 import { Link } from 'react-router-dom';
 import Loader from './Loader';
-import { SPOTIFY_REDIRECT_URI } from '../config';
+import { DEMO_MODE, SPOTIFY_REDIRECT_URI } from '../config';
 
 interface CategoryItem {
   href: string;
@@ -64,7 +64,7 @@ const Home: React.FC = () => {
   useEffect(() => {
     const accessToken = localStorage.getItem('access_token');
     const fetchAlbums = async () => {
-      if (accessToken) {
+      if (accessToken || DEMO_MODE) {
         try {
           setLoading(true)
           const config = {
