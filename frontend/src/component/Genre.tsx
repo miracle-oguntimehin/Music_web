@@ -3,6 +3,7 @@ import { useParams } from 'react-router-dom';
 import axios from 'axios';
 import { FaRegCirclePlay } from "react-icons/fa6";
 import Loader from './Loader';
+import { playTrack } from '../playback';
 
 interface Track {
     available_markets: string[];
@@ -50,10 +51,7 @@ const GenreRecommendations: React.FC = () => {
         fetchRecommendations();
     }, [genre]);
 
-    const handleTrackClick = (track: Track) => {
-        localStorage.setItem('id', track.id);
-        window.location.reload();
-    };
+    const handleTrackClick = (track: Track) => playTrack(track.id);
 
     const formatDuration = (duration_ms: number) => {
         const minutes = Math.floor(duration_ms / 60000);

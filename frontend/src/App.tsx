@@ -5,7 +5,8 @@ import Header from './component/Header';
 import MainContent from './component/MainContent';
 import Sidebar from './component/SideBar';
 import Footer from './component/Footer';
-import { BrowserRouter as Router,} from 'react-router-dom';
+// HashRouter: GitHub Pages can't rewrite deep links like /Music_web/genres to index.html.
+import { HashRouter as Router } from 'react-router-dom';
 import Player from './component/PlayerTest';
 
 

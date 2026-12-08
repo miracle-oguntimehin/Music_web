@@ -23,7 +23,7 @@ const Sidebar: React.FC = () => {
           </li>
 
           <li className="nav-item-container">
-            <div className="nav-item" onClick={() => navigate('genres')}>
+            <div className="nav-item" onClick={() => navigate('/genres')}>
               <GiLoveSong className="nav-icon" />
               <span className="nav-span">Genres</span>
             </div>
@@ -38,14 +38,14 @@ const Sidebar: React.FC = () => {
           </li>
 
           <li className="nav-item-container">
-            <div className="nav-item" onClick={() => navigate('playlist')}>
+            <div className="nav-item" onClick={() => navigate('/playlist')}>
               <FaMusic className="nav-icon" />
               <span className="nav-span">Playlist</span>
             </div>
           </li>
 
           <li className="nav-item-container">
-            <div className="nav-item" onClick={() => navigate('moody')}>
+            <div className="nav-item" onClick={() => navigate('/moody')}>
               <TbMoodWink className="nav-icon" />
               <span className="nav-span">Moody</span>
             </div>

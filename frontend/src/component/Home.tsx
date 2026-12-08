@@ -3,6 +3,7 @@ import axios from 'axios';
 import Login from './Login';
 import { Link } from 'react-router-dom';
 import Loader from './Loader';
+import { DEMO_MODE, SPOTIFY_REDIRECT_URI } from '../config';
 
 interface CategoryItem {
   href: string;
@@ -19,7 +20,7 @@ interface CategoryItem {
 const Home: React.FC = () => {
   const [Data, setData] = useState<CategoryItem[]>([]);
   const clientId = localStorage.getItem('id');
-  const redirectUrl = 'http://localhost:3000/';
+  const redirectUrl = SPOTIFY_REDIRECT_URI;
   const clientSecret = localStorage.getItem('secret')
   const [loading, setLoading] = useState(false)
 
@@ -63,7 +64,7 @@ const Home: React.FC = () => {
   useEffect(() => {
     const accessToken = localStorage.getItem('access_token');
     const fetchAlbums = async () => {
-      if (accessToken) {
+      if (accessToken || DEMO_MODE) {
         try {
           setLoading(true)
           const config = {
@@ -92,7 +93,7 @@ const Home: React.FC = () => {
       <div><br />
         {!Data.length && <Login />}
         <hr />
-        {!Data.length ? <h1 className="title"> Welcome to Music Web, Please login to see our suggestions</h1> : <h1 className="title">Browse the most exiting music categories on Music Web</h1>}
+        {!Data.length ? <h1 className="title"> Welcome to Music Web, Please login to see our suggestions</h1> : <h1 className="title">Browse the most exciting music categories on Music Web</h1>}
 
         <div className="container mt-4">
           <div className="row">

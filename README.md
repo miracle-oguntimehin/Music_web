@@ -3,6 +3,12 @@
 This project is a web-based streaming platform built using React that allows users to explore and play music through the Spotify Developer API.
 You can access a preview of the app using this link https://miracle-oguntimehin.github.io/Music_web/
 
+**Demo mode (default)**
+
+The live preview runs on a bundled, fictional sample catalogue: artists, albums, playlists and covers are made up, and tracks play a short tune generated in the browser. Spotify has since removed or restricted most of the endpoints this app uses (`/browse/*`, `/recommendations`) for development-mode apps, so demo mode keeps every page working. The sample data lives in `frontend/src/demo` and is served through an axios interceptor, so the components still call the Spotify Web API exactly as before.
+
+To use the real Spotify API instead, build with `REACT_APP_DEMO_MODE=false`.
+
 **Features:**
 
 * **Search for music:** Search for songs, artists, and albums using the Spotify API.
@@ -18,17 +24,15 @@ You can access a preview of the app using this link https://miracle-oguntimehin.
 
 **Getting Started**
 
-This project requires a Spotify Developer account and a Client ID and Client Secret. Follow these steps to set up your development environment:
+1. **Clone this repository** and install dependencies: `cd frontend && npm install`.
+2. **Run it:** `npm start`, then open http://localhost:3000/Music_web (demo mode, no Spotify account needed).
+3. **Deploy to GitHub Pages:** `npm run deploy` (builds and pushes `build/` to the `gh-pages` branch).
 
-1. **Create a Spotify Developer Account:** https://developer.spotify.com/
-2. **Create a New App:** In your Spotify Developer dashboard, create a new app and obtain your Client ID and Client Secret.
-3. **Clone this Repository:** Use Git to clone this repository to your local machine.
-4. **Install Dependencies:** Run `npm install` (or `yarn install`) in the project directory to install required dependencies.
-5. 
-6. **Running the Project:**
+**Using the real Spotify API (optional)**
 
-1. Start the development server: Run `npm start` (or `yarn start`) in the project directory.
-2. Access the app in your browser: Visit http://localhost:3000 (or the port specified in the terminal) to open the application.
+1. Create an app in the [Spotify Developer dashboard](https://developer.spotify.com/) to get a Client ID and Client Secret.
+2. Add redirect URIs for every place the app runs, e.g. `https://miracle-oguntimehin.github.io/Music_web/` and `http://127.0.0.1:3000/Music_web/` (Spotify no longer accepts `localhost`; open the dev server via 127.0.0.1).
+3. Start or build with `REACT_APP_DEMO_MODE=false`, then log in with your Client ID and Secret from the home page.
 
 **Contributing**
 

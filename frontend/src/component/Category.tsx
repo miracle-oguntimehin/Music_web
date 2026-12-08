@@ -2,6 +2,7 @@ import axios from 'axios';
 import React, { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import Loader from './Loader';
+import { DEMO_MODE } from '../config';
 
 interface Owner {
     external_urls: { spotify: string };
@@ -54,7 +55,7 @@ const Category = () => {
     useEffect(() => {
         const accessToken = localStorage.getItem('access_token');
         const fetchPlaylists = async () => {
-            if (accessToken) {
+            if (accessToken || DEMO_MODE) {
                 try {
                     setLoading(true)
                     const config = {

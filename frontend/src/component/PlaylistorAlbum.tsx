@@ -1,10 +1,13 @@
 import React from 'react';
 import { useParams } from 'react-router-dom'; // For handling URL parameters
+import { DEMO_MODE } from '../config';
+import DemoCollection from '../demo/DemoCollection';
 
 
 const PlaylistOrAlbum: React.FC = () => {
 
   const id = useParams<{ id: string }>();
+  if (DEMO_MODE) return <DemoCollection kind="album" />;
 
 
 

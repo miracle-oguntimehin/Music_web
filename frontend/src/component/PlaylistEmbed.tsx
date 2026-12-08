@@ -1,10 +1,13 @@
 import React from 'react';
 import { useParams } from 'react-router-dom';
+import { DEMO_MODE } from '../config';
+import DemoCollection from '../demo/DemoCollection';
 
 
 
 const PlaylistEmbed: React.FC = () => {
     const { id } = useParams<{ id: string }>();
+    if (DEMO_MODE) return <DemoCollection kind="playlist" />;
 
     return (
         <div className="container mt-4">
