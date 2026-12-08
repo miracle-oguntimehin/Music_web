@@ -4,7 +4,7 @@
 export const SPOTIFY_REDIRECT_URI = `${window.location.origin}${process.env.PUBLIC_URL}/`;
 
 // Demo mode (default): every Spotify Web API call is answered from a bundled, fictional
-// sample catalogue (see src/demo). Spotify has removed most endpoints this app uses
+// sample catalogue (see src/demo). Spotify has removed or restricted most endpoints this app uses
 // (/browse/*, /recommendations) for development-mode apps, so the live site runs on
 // sample data. Build with REACT_APP_DEMO_MODE=false to talk to the real API again.
 export const DEMO_MODE = process.env.REACT_APP_DEMO_MODE !== 'false';

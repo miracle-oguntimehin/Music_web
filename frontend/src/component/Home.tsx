@@ -93,7 +93,7 @@ const Home: React.FC = () => {
       <div><br />
         {!Data.length && <Login />}
         <hr />
-        {!Data.length ? <h1 className="title"> Welcome to Music Web, Please login to see our suggestions</h1> : <h1 className="title">Browse the most exiting music categories on Music Web</h1>}
+        {!Data.length ? <h1 className="title"> Welcome to Music Web, Please login to see our suggestions</h1> : <h1 className="title">Browse the most exciting music categories on Music Web</h1>}
 
         <div className="container mt-4">
           <div className="row">

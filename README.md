@@ -5,7 +5,7 @@ You can access a preview of the app using this link https://miracle-oguntimehin.
 
 **Demo mode (default)**
 
-The live preview runs on a bundled, fictional sample catalogue: artists, albums, playlists and covers are made up, and tracks play a short tune generated in the browser. Spotify has since removed most of the endpoints this app uses (`/browse/*`, `/recommendations`) for development-mode apps, so demo mode keeps every page working. The sample data lives in `frontend/src/demo` and is served through an axios interceptor, so the components still call the Spotify Web API exactly as before.
+The live preview runs on a bundled, fictional sample catalogue: artists, albums, playlists and covers are made up, and tracks play a short tune generated in the browser. Spotify has since removed or restricted most of the endpoints this app uses (`/browse/*`, `/recommendations`) for development-mode apps, so demo mode keeps every page working. The sample data lives in `frontend/src/demo` and is served through an axios interceptor, so the components still call the Spotify Web API exactly as before.
 
 To use the real Spotify API instead, build with `REACT_APP_DEMO_MODE=false`.
 

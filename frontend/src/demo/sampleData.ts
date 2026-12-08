@@ -186,11 +186,9 @@ export const sample = {
   featuredPlaylists: () => PLAYLISTS.filter((p) => p.featured).map(toPlaylist),
   newReleases: (limit = 20) =>
     ALBUMS.slice().sort((a, b) => b.year - a.year).slice(0, limit).map(toAlbum),
-  recommendations: (genre: string, limit = 20) => {
-    const own = TRACKS.filter((t) => t.genres.includes(genre));
-    const rest = shuffled(TRACKS.filter((t) => !own.includes(t)), genre);
-    return [...shuffled(own, genre), ...rest].slice(0, Math.max(limit, 1)).map(toTrack);
-  },
+  // Every listed genre has at least one full album, so no unrelated filler is needed
+  recommendations: (genre: string, limit = 20) =>
+    shuffled(TRACKS.filter((t) => t.genres.includes(genre)), genre).slice(0, limit).map(toTrack),
 
   // Text search over names, artists, genres, and mood words ("happy", "tired", "hyped"...)
   search: (query: string, limit = 8) => {
